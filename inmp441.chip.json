@@ -1,0 +1,8 @@
+{
+  "name": "INMP441",
+  "pins": ["LR", "WS", "SCK", "SD", "VDD", "GND"],
+  "controls": [
+    { "id": "spl", "label": "Ruído (dB SPL)", "type": "slider", "min": 33, "max": 120, "step": 1 },
+    { "id": "freq", "label": "Tom (Hz, 0 = só ruído)", "type": "slider", "min": 0, "max": 2000, "step": 10 }
+  ]
+}

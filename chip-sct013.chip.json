@@ -1,0 +1,8 @@
+{
+  "name": "chip-sct013",
+  "author": "IC SENAI - IoT Saude de Maquinas",
+  "pins": [ "GND", "OUT" ],
+  "controls": [
+    { "id": "I_RMS", "label": "Corrente da Carga (A RMS)", "type": "slider", "min": 0, "max": 30, "value": 5 }
+  ]
+}

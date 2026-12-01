@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "author": "IC SENAI - Monitoramento Preditivo de Maquinas",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "chip-iis3dwb", "id": "vibration", "top": -170, "left": 250, "attrs": {} },
+    { "type": "chip-inmp441", "id": "mic", "top": 90, "left": -210, "attrs": { "spl": "60", "freq": "0" } },
+    { "type": "chip-chip-sct013", "id": "current", "top": 230, "left": 240, "attrs": {} },
+    { "type": "wokwi-ds18b20", "id": "temperature", "top": -120, "left": -220, "attrs": {} },
+    { "type": "board-ssd1306", "id": "oled", "top": -210, "left": -30, "attrs": { "i2cAddress": "0x3c" } },
+    { "type": "wokwi-led", "id": "ledGreen", "top": 80, "left": 350, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "ledYellow", "top": 80, "left": 420, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-led", "id": "ledRed", "top": 80, "left": 490, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "rGreen", "top": 145, "left": 350, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rYellow", "top": 145, "left": 420, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rRed", "top": 145, "left": 490, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rPullup", "top": -60, "left": -280, "rotate": 90, "attrs": { "value": "4.7k" } },
+    { "type": "wokwi-buzzer", "id": "buzzer", "top": 260, "left": 420, "attrs": { "volume": "0.2" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "esp:3V3", "vibration:VCC", "red", [] ],
+    [ "esp:GND.1", "vibration:GND", "black", [] ],
+    [ "esp:5", "vibration:CS", "orange", [] ],
+    [ "esp:18", "vibration:SCK", "blue", [] ],
+    [ "esp:23", "vibration:MOSI", "green", [] ],
+    [ "esp:19", "vibration:MISO", "purple", [] ],
+
+    [ "esp:16", "mic:SCK", "green", [] ],
+    [ "esp:17", "mic:WS", "blue", [] ],
+    [ "esp:34", "mic:SD", "purple", [] ],
+    [ "esp:3V3", "mic:VDD", "red", [] ],
+    [ "esp:GND.1", "mic:GND", "black", [] ],
+    [ "mic:LR", "mic:GND", "black", [] ],
+
+    [ "current:GND", "esp:GND.1", "black", [] ],
+    [ "current:OUT", "esp:32", "purple", [] ],
+
+    [ "esp:4", "temperature:DQ", "green", [] ],
+    [ "temperature:VCC", "esp:3V3", "red", [] ],
+    [ "temperature:GND", "esp:GND.1", "black", [] ],
+    [ "rPullup:1", "esp:3V3", "red", [] ],
+    [ "rPullup:2", "temperature:DQ", "green", [] ],
+
+    [ "esp:3V3", "oled:VCC", "red", [] ],
+    [ "esp:GND.1", "oled:GND", "black", [] ],
+    [ "esp:21", "oled:SDA", "cyan", [] ],
+    [ "esp:22", "oled:SCL", "blue", [] ],
+
+    [ "esp:25", "rGreen:1", "green", [] ],
+    [ "rGreen:2", "ledGreen:A", "green", [] ],
+    [ "ledGreen:C", "esp:GND.2", "black", [] ],
+    [ "esp:26", "rYellow:1", "yellow", [] ],
+    [ "rYellow:2", "ledYellow:A", "yellow", [] ],
+    [ "ledYellow:C", "esp:GND.2", "black", [] ],
+    [ "esp:27", "rRed:1", "red", [] ],
+    [ "rRed:2", "ledRed:A", "red", [] ],
+    [ "ledRed:C", "esp:GND.2", "black", [] ],
+
+    [ "esp:33", "buzzer:2", "orange", [] ],
+    [ "buzzer:1", "esp:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}

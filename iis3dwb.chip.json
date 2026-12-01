@@ -1,0 +1,32 @@
+{
+  "name": "IIS3DWB",
+  "author": "Victor Gabriel Pinto Pontes",
+  "pins": [
+    "VCC",
+    "GND",
+    "CS",
+    "SCK",
+    "MOSI",
+    "MISO",
+    "INT1",
+    "INT2"
+  ],
+  "controls": [
+    {
+      "id": "amplitude",
+      "label": "Intensidade da vibracao (g)",
+      "type": "range",
+      "min": 0,
+      "max": 2,
+      "step": 0.05
+    },
+    {
+      "id": "frequency",
+      "label": "Frequencia (Hz)",
+      "type": "range",
+      "min": 10,
+      "max": 6000,
+      "step": 10
+    }
+  ]
+}

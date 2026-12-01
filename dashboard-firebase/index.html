@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f7fb">
+    <title>Monitor de máquinas</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">IC SENAI · MONITORAMENTO</p>
+          <h1>Monitor de máquinas</h1>
+          <p class="subtitle">Leituras dos sensores recebidas do Firebase.</p>
+        </div>
+        <div id="connection" class="connection is-loading" role="status" aria-live="polite">
+          <span class="connection-dot" aria-hidden="true"></span>
+          <span id="connection-label">Conectando...</span>
+        </div>
+      </header>
+      <p id="error-message" class="error-message" role="alert" hidden></p>
+
+      <section class="summary-grid" aria-label="Leitura atual">
+        <article class="card gauge-card">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">CORRENTE ATUAL</p>
+              <h2>Corrente</h2>
+            </div>
+            <span class="unit-pill">AMPERES</span>
+          </div>
+          <div class="gauge">
+            <svg viewBox="0 0 240 150" role="img" aria-label="Medidor de corrente de zero a trinta amperes">
+              <path class="gauge-track" d="M 28 120 A 92 92 0 0 1 212 120"></path>
+              <g id="needle" class="needle" transform="rotate(-90 120 120)">
+                <line x1="120" y1="120" x2="120" y2="42"></line>
+                <circle cx="120" cy="120" r="7"></circle>
+              </g>
+            </svg>
+            <div class="gauge-reading">
+              <strong id="current-value">--.-</strong>
+              <span>A</span>
+            </div>
+            <div class="gauge-labels" aria-hidden="true">
+              <span>0</span><span>15</span><span>30 A</span>
+            </div>
+          </div>
+          <div class="sensor-state-row">
+            <span>Estado do sensor</span>
+            <strong id="current-sensor-status" class="sensor-state">Aguardando</strong>
+          </div>
+          <p class="card-note">Limites: alerta acima de 6 A · crítico acima de 12 A</p>
+        </article>
+
+        <article class="card status-card">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">ESTADO GERAL</p>
+              <h2>Semáforo</h2>
+            </div>
+          </div>
+          <div class="traffic-light" aria-label="Estado do equipamento">
+            <div id="light-critical" class="light light-critical">
+              <span class="light-bulb" aria-hidden="true"></span><span>Crítico</span>
+            </div>
+            <div id="light-warning" class="light light-warning">
+              <span class="light-bulb" aria-hidden="true"></span><span>Alerta</span>
+            </div>
+            <div id="light-normal" class="light light-normal">
+              <span class="light-bulb" aria-hidden="true"></span><span>Normal</span>
+            </div>
+          </div>
+          <div class="status-summary">
+            <span>Estado recebido</span>
+            <strong id="status-value" class="status-value">Aguardando dados</strong>
+          </div>
+          <div class="system-details">
+            <div><span>Índice de risco</span><strong id="risk-value">--%</strong></div>
+            <div><span>Tendência</span><strong id="trend-value">--</strong></div>
+          </div>
+          <p id="updated-at" class="card-note">Aguardando a primeira leitura...</p>
+        </article>
+      </section>
+
+      <section class="sensor-grid" aria-label="Leituras dos sensores">
+        <article class="card sensor-card">
+          <div class="sensor-title">
+            <p class="eyebrow">VIBRAÇÃO · IIS3DWB</p>
+            <strong id="vibration-status" class="sensor-state">Aguardando</strong>
+          </div>
+          <div class="sensor-reading"><strong id="vibration-value">--.--</strong><span>g RMS</span></div>
+          <p class="sensor-secondary">Frequência <strong id="vibration-frequency">---.- Hz</strong></p>
+        </article>
+        <article class="card sensor-card">
+          <div class="sensor-title">
+            <p class="eyebrow">RUÍDO · INMP441</p>
+            <strong id="sound-status" class="sensor-state">Aguardando</strong>
+          </div>
+          <div class="sensor-reading"><strong id="sound-value">--.-</strong><span>dB SPL</span></div>
+          <p class="sensor-secondary">Nível de pressão sonora</p>
+        </article>
+        <article class="card sensor-card">
+          <div class="sensor-title">
+            <p class="eyebrow">TEMPERATURA · DS18B20</p>
+            <strong id="temperature-status" class="sensor-state">Aguardando</strong>
+          </div>
+          <div class="sensor-reading"><strong id="temperature-value">--.-</strong><span>°C</span></div>
+          <p class="sensor-secondary">Temperatura do equipamento</p>
+        </article>
+      </section>
+
+      <footer>Atualização a cada 5 segundos · Dados do Realtime Database</footer>
+    </main>
+  </body>
+</html>
