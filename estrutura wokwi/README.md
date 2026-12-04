@@ -27,8 +27,9 @@ para cada máquina e condição operacional.
 O ESP32 conecta-se à rede `Wokwi-GUEST` e envia, a cada cinco segundos, as
 leituras de corrente, vibração, ruído e temperatura, os estados individuais,
 risco e tendência em JSON por HTTPS via `PUT` para `/monitoramento.json` no
-Realtime Database do Firebase. As regras do banco precisam permitir essa
-gravação.
+Realtime Database do Firebase. Se o Wi-Fi cair, o firmware tenta reconectar
+automaticamente a cada dez segundos e informa no monitor serial quando obtém
+conexão e IP. As regras do banco precisam permitir a gravação no Firebase.
 
 O dashboard web está na pasta `dashboard-firebase`; consulte o README dessa
 pasta para executá-lo localmente.

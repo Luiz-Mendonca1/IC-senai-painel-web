@@ -28,6 +28,7 @@ constexpr uint8_t MicSamples = 64;
 constexpr uint32_t CurrentSamplePeriodUs = 1000;
 constexpr uint32_t ReportPeriodMs = 1000;
 constexpr uint32_t FirebasePutPeriodMs = 5000;
+constexpr uint32_t WifiReconnectPeriodMs = 10000;
 constexpr uint16_t AdcMaximum = 4095;
 constexpr float AdcReferenceVolts = 3.3f;
 constexpr float CurrentSensorPeakVolts = 1.4f;
@@ -73,6 +74,7 @@ uint32_t lastCurrentSampleUs = 0;
 uint32_t lastReportMs = 0;
 uint32_t lastTemperatureRequestMs = 0;
 uint32_t lastFirebasePutMs = 0;
+uint32_t lastWifiReconnectMs = 0;
 uint16_t currentSampleCount = 0;
 uint16_t currentAdcMinimum = AdcMaximum;
 uint16_t currentAdcMaximum = 0;
@@ -82,6 +84,25 @@ float vibrationZ = 0;
 Severity latestSystemStatus = Severity::Normal;
 uint8_t latestRiskScore = 0;
 bool latestTrendWarning = false;
+bool wifiWasConnected = false;
+
+void maintainWifi(uint32_t nowMs) {
+  if (WiFi.status() == WL_CONNECTED) {
+    if (!wifiWasConnected) {
+      Serial.print("# Wi-Fi conectado; IP=");
+      Serial.println(WiFi.localIP());
+      wifiWasConnected = true;
+    }
+    return;
+  }
+
+  wifiWasConnected = false;
+  if (nowMs - lastWifiReconnectMs < WifiReconnectPeriodMs) return;
+
+  lastWifiReconnectMs = nowMs;
+  Serial.println("# Wi-Fi sem conexao; tentando reconectar...");
+  WiFi.reconnect();
+}
 
 void readVibrationSensor() {
   SPI.beginTransaction(SPISettings(10000000, MSBFIRST, SPI_MODE0));
@@ -376,7 +397,12 @@ void sendFirebaseTelemetry(Severity status, uint8_t riskScore,
                            bool trendWarning) {
   if (WiFi.status() != WL_CONNECTED) {
     Serial.print("# Wi-Fi desconectado; status=");
-    Serial.println(static_cast<int>(WiFi.status()));
+    Serial.print(static_cast<int>(WiFi.status()));
+    if (WiFi.status() == WL_IDLE_STATUS) {
+      Serial.println(" (conexao ainda em andamento)");
+    } else {
+      Serial.println();
+    }
     return;
   }
 
@@ -430,7 +456,10 @@ void sendFirebaseTelemetry(Severity status, uint8_t riskScore,
 void setup() {
   Serial.begin(115200);
 
+  WiFi.mode(WIFI_STA);
+  WiFi.setAutoReconnect(true);
   WiFi.begin(WifiSsid, WifiPassword, 6);
+  lastWifiReconnectMs = millis();
   Serial.println("# Conectando ao Wi-Fi Wokwi-GUEST");
 
   pinMode(Pins::VibrationCs, OUTPUT);
@@ -476,6 +505,8 @@ void loop() {
   }
 
   const uint32_t nowMs = millis();
+  maintainWifi(nowMs);
+
   if (nowMs - lastReportMs >= ReportPeriodMs) {
     lastReportMs = nowMs;
 
